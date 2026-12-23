@@ -1,0 +1,21 @@
+--- 
+- !ruby/object:User 
+  attributes: 
+    login: sness
+    email: fake@example.invalid
+    crypted_password: 0000000000000000000000000000000000000000
+    salt: 1111111111111111111111111111111111111111
+    admin: "1"
+    id: "1"
+  attributes_cache: {}
+
+- !ruby/object:User 
+  attributes: 
+    login: other
+    email: fake2@example.invalid
+    crypted_password: 2222222222222222222222222222222222222222
+    salt: 3333333333333333333333333333333333333333
+    admin: "0"
+    id: "2"
+  attributes_cache: {}
+

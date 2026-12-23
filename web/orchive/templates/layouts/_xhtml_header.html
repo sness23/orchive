@@ -1,0 +1,80 @@
+{% from "macros.html" import stylesheet_link_tag, javascript_include_tag %}<head>
+  <title>Orchive</title>
+
+  {{ stylesheet_link_tag("reset-fonts-grids", "screen, projection") }}
+
+{% if controller_name.startswith("admin") %}
+	{{ stylesheet_link_tag("orchive-admin", "screen, projection") }}
+	{{ stylesheet_link_tag("orchive-colours", "screen, projection") }}
+{% else %}
+	{{ stylesheet_link_tag("orchive", "screen, projection") }}
+{% endif %}
+
+  {{ javascript_include_tag('jquery') }}
+  {{ javascript_include_tag('jquery.tree') }}
+  {{ javascript_include_tag('jquery.tree.checkbox') }}
+  {{ javascript_include_tag('my') }}
+
+	<script type="text/javascript">
+<!--
+
+  if (document.images)
+   {
+
+{% for n in [["home","index","index"],["about","about","about"],["tour","tour","tour"],["orchive","orchive","orchive"],["people","people","people"]] %}
+     {{ n[1] }}on= new Image();
+     {{ n[1] }}on.src="/images/buttons/hover_{{ n[0] }}.jpg";
+
+{% if action_name == n[2] or (controller_name == "recordings" and n[0] == "orchive") %}
+       {{ n[1] }}off= new Image();
+       {{ n[1] }}off.src="/images/buttons/selected_{{ n[0] }}.jpg";
+{% else %}
+       {{ n[1] }}off= new Image();
+       {{ n[1] }}off.src="/images/buttons/normal_{{ n[0] }}.jpg";
+{% endif %}
+
+{% endfor %}
+
+function lightup(imgName) 
+{
+ if (document.images)
+ {
+   imgOn=eval(imgName + "on.src");
+   document[imgName].src= imgOn;
+ }
+}
+
+function turnoff(imgName)
+{
+ if (document.images)
+ {
+  imgOff=eval(imgName + "off.src");
+  document[imgName].src= imgOff;
+ }
+}
+
+}
+
+
+
+//-->
+	</script>
+	<script type="text/javascript">
+	  window.RufflePlayer = window.RufflePlayer || {};
+	  window.RufflePlayer.config = { autoplay: "on", unmuteOverlay: "hidden", splashScreen: false,
+	                                 allowScriptAccess: true, publicPath: "/ruffle/" };
+	</script>
+	<script src="/ruffle/ruffle.js"></script>
+	<script type="text/javascript">
+	  // Legacy page JS finds the player with `window.movie || document.movie` (named access to the
+	  // <embed name="movie">). Ruffle swaps that <embed> for a <ruffle-embed>, which named access
+	  // doesn't reach, so point window.movie at it.
+	  if (!("movie" in window)) {
+	    Object.defineProperty(window, "movie", { configurable: true, get: function () {
+	      return document.querySelector("ruffle-embed[name='movie'], ruffle-object[name='movie']") || undefined;
+	    } });
+	  }
+	</script>
+{% block extra_head %}{% endblock %}
+  
+</head>

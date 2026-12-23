@@ -1,0 +1,14 @@
+{% if current_user.can_comment %}
+  <h2>Observations and Comments</h2>
+  <form action="/recordings/upload_comments/{{ recording.id }}?user_id={{ current_user.id }}" method="post">
+	<textarea id="comments" name="comments" rows="5" cols="60">{% if user_comments %}{{ user_comments.text }}{% endif %}</textarea>
+	
+	 <input name="upload_comments" type="submit" value="Save" />
+  </form>
+
+{% endif %}
+
+{% for comment in all_comments %}
+  <b>User:</b> {{ comment.login }}<br />
+  <b>Comments:</b> {{ comment.text }}<br />
+{% endfor %}

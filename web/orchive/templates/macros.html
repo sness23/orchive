@@ -1,0 +1,42 @@
+{#- Rails 2 tag helpers, emitting the same markup (minus asset cache-busters). -#}
+{%- macro rails_alt(src) -%}{{ (src.rsplit('/', 1)[-1].rsplit('.', 1)[0]) | capitalize }}{%- endmacro -%}
+{%- macro image_tag(src, alt=none, cls=none) -%}
+<img alt="{{ alt if alt is not none else rails_alt(src) }}"{% if cls %} class="{{ cls }}"{% endif %} src="{{ src if src.startswith('/') else '/images/' ~ src }}" />
+{%- endmacro -%}
+{%- macro link_to(text, href) -%}<a href="{{ href }}">{{ text }}</a>{%- endmacro -%}
+{%- macro stylesheet_link_tag(name, media="screen") -%}
+<link href="/stylesheets/{{ name }}.css" media="{{ media }}" rel="stylesheet" type="text/css" />
+{%- endmacro -%}
+{%- macro javascript_include_tag(name) -%}
+<script src="/javascripts/{{ name }}.js" type="text/javascript"></script>
+{%- endmacro -%}
+{%- macro rollover_link(img_name, id, action, width, height) -%}
+{%- set state = "selected" if action_name == id or (controller_name == "recordings" and img_name == "orchive") else "normal" -%}
+<a href="/{{ action }}" onMouseover="lightup('{{ id }}');" onMouseout="turnoff('{{ id }}');"> <img id="{{ id }}" name="{{ id }}" src="/images/buttons/{{ state }}_{{ img_name }}.jpg" alt="" width="{{ width }}" height="{{ height }}" /></a>
+{%- endmacro -%}
+{%- macro will_paginate(page, pages, base) -%}
+{%- if pages > 1 -%}
+<div class="pagination">
+{%- if page > 1 %}<a href="{{ base }}?page={{ page - 1 }}" class="prev_page" rel="prev">&laquo; Previous</a>{% else %}<span class="disabled prev_page">&laquo; Previous</span>{% endif %}
+{%- for p in range(1, pages + 1) %} {% if p == page %}<span class="current">{{ p }}</span>{% else %}<a href="{{ base }}?page={{ p }}"{% if p == page + 1 %} rel="next"{% elif p == page - 1 %} rel="prev"{% endif %}>{{ p }}</a>{% endif %}{% endfor %}
+ {% if page < pages %}<a href="{{ base }}?page={{ page + 1 }}" class="next_page" rel="next">Next &raquo;</a>{% else %}<span class="disabled next_page">Next &raquo;</span>{% endif %}</div>
+{%- endif -%}
+{%- endmacro -%}
+{%- macro datetime_select(obj, attr, t, start_year) -%}
+{%- set p = obj ~ "_" ~ attr -%}{%- set n = obj ~ "[" ~ attr -%}
+<select id="{{ p }}_1i" name="{{ n }}(1i)]">
+{% for y in range(start_year, t.year + 6) %}<option value="{{ y }}"{% if y == t.year %} selected="selected"{% endif %}>{{ y }}</option>
+{% endfor %}</select>
+<select id="{{ p }}_2i" name="{{ n }}(2i)]">
+{% for m in ["January","February","March","April","May","June","July","August","September","October","November","December"] %}<option value="{{ loop.index }}"{% if loop.index == t.month %} selected="selected"{% endif %}>{{ m }}</option>
+{% endfor %}</select>
+<select id="{{ p }}_3i" name="{{ n }}(3i)]">
+{% for d in range(1, 32) %}<option value="{{ d }}"{% if d == t.day %} selected="selected"{% endif %}>{{ d }}</option>
+{% endfor %}</select>
+ &mdash; <select id="{{ p }}_4i" name="{{ n }}(4i)]">
+{% for h in range(24) %}<option value="{{ '%02d' % h }}"{% if h == t.hour %} selected="selected"{% endif %}>{{ '%02d' % h }}</option>
+{% endfor %}</select>
+ : <select id="{{ p }}_5i" name="{{ n }}(5i)]">
+{% for mi in range(60) %}<option value="{{ '%02d' % mi }}"{% if mi == t.minute %} selected="selected"{% endif %}>{{ '%02d' % mi }}</option>
+{% endfor %}</select>
+{%- endmacro -%}

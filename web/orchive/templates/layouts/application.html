@@ -1,0 +1,35 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+  {% include "layouts/_xhtml_header.html" %}
+  <body>
+	
+	<div id="doc2">  
+	  
+	  <div id="header">
+		{% include "layouts/_header.html" %}
+	  </div>   
+	  
+	  <div id="topnav">
+		{% include "layouts/_topnav.html" %}
+	  </div>
+	  
+	  <div id="content">
+		
+{% with messages = get_flashed_messages() %}{% if messages %}
+		  <div class="notice">
+			{{ messages | join(" ") }}
+		  </div>
+{% endif %}{% endwith %}
+		
+{% block content %}{% endblock %}
+		
+	  </div>
+	  
+	  <div id="footer">
+		{% include "layouts/_footer.html" %}
+	  </div>   
+	  
+	</div>  
+	
+  </body>
+</html>

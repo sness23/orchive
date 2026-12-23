@@ -1,0 +1,26 @@
+{% extends "layouts/application.html" %}
+{% from "macros.html" import will_paginate %}
+{% block content %}
+<h1>Recordings</h1>
+
+{{ will_paginate(page, pages, "/recordings/year/" ~ current_year) }}
+
+<div class="tabular">
+<table>
+  <tr>
+	<th>tape</th>
+	<th>start time</th>
+	<th># annotations</th>
+  </tr>
+{% for n in recordings %}
+  <tr>
+	<td><a href="/recordings/show/{{ n.id }}">{{ recording_pretty_name(n) }}</a></td>
+	<td>{{ n.start_time | short_time }}</td>
+	<td>{{ n.n_annotations }}</td>
+  </tr>
+{% endfor %}
+</table>
+</div>
+
+{{ will_paginate(page, pages, "/recordings/year/" ~ current_year) }}
+{% endblock %}

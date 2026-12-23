@@ -1,0 +1,36 @@
+{% extends "layouts/application.html" %}
+{% from "macros.html" import image_tag %}
+{% block content %}
+
+<div class="yui-gd">
+  <div class="yui-u first">
+	
+	<p>
+	  Learn about the <a href="/main/about">Orchive</a>
+	  and its goal of taking 20,000 hours of tape recordings of orca vocalizations
+	  and making them digital.
+	</p>
+	
+	<p>
+	  Explore and listen to our <a href="/orchive">collection</a>.  Or have a quick listen
+	  to a sample orca <a href="/main/tour">vocalization</a> and try out some of the tools we are developing.
+	</p>
+
+	<p>
+	  Read about <a href="http://www.orcalab.org">Orcalab</a> and how
+	  they record the orcas moving through Johnstone Straight.
+	</p>
+	
+	<p>
+	  Meet the <a href="/main/people">folks</a> who make Orcalab
+	  and the Orchive a reality.
+	</p>
+	
+  </div>
+  <div class="yui-u">
+	{{ image_tag("orca-tail-flip.jpg") }}
+  </div>
+</div>
+
+
+{% endblock %}

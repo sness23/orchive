@@ -1,0 +1,5 @@
+data/
+__pycache__/
+.venv/
+orchive/static_extra/ruffle/*
+!orchive/static_extra/ruffle/VERSION

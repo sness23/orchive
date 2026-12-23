@@ -1,0 +1,11 @@
+{% if predictions | length > 0 %}
+<h2>Predictions</h2>
+<form name="predictionForm">
+  <select name="prediction" multiple size={{ predictions | length + 1 }} onChange="predictionChange()">
+	<option value="0" selected="selected">none</option>
+{% for p in predictions %}
+	  <option value="{{ p.id }}">{{ p.id }} ({{ p.short }})</option>
+{% endfor %}
+  </select>
+</form>
+{% endif %}

@@ -1,0 +1,17 @@
+{% if incidences | length > 0 %}
+  <h2>Incidence Report</h2>
+{% for n in incidences %}
+	<ul>
+	  <li><b>Date</b> : {{ n.date }}</li>
+	  <li><b>Identification</b> : {{ n.identification | pretty_identification }}</li>
+	  <li><b>Acoustic/Visual</b> : {{ n.acoustic_visual or "" }}</li>
+	  <li><b>Location</b> : {{ n.location or "" }}</li>
+	  <li><b>East</b> JS : {{ n.east_js or "" }}</li>
+	  <li><b>QCS</b> : {{ n.qcs or "" }}</li>
+	  <li><b>Observer</b> : {{ n.observer or "" }}</li>
+	  <li><b>System</b> Info : {{ n.system_info or "" }}</li>
+	  <li><b>Effort</b> : {{ n.effort or "" }}</li>
+	  <li><b>Comments</b> : {{ n.comments or "" }}</li>
+	</ul>
+{% endfor %}
+{% endif %}

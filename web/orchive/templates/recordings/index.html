@@ -1,0 +1,19 @@
+{% extends "layouts/application.html" %}
+{% block content %}
+<h1>Recordings</h1>
+
+<div class="tabular">
+<table>
+  <tr>
+	<th>year</th>
+	<th>number of recordings</th>
+  </tr>
+{% for n in year_array %}
+  <tr>
+	<td><a href="/recordings/year/{{ n[0] }}">{{ n[0] }}</a></td>
+	<td>{{ n[1] }}</td>
+  </tr>
+{% endfor %}
+</table>
+</div>
+{% endblock %}

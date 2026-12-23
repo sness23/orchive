@@ -1,0 +1,10 @@
+{% from "macros.html" import datetime_select %}
+		{% if current_user.can_set_recording_time %}
+		  <p>
+			<form action="/recordings/edit_time/{{ recording.id }}" method="post">
+			  <label for="recording_start_time">Start Time</label>
+			  {{ datetime_select("recording", "start_time", default_time, 1972) }}
+			  <input name="commit" type="submit" value="Submit" />
+			</form>
+		  </p>
+		{% endif %}
